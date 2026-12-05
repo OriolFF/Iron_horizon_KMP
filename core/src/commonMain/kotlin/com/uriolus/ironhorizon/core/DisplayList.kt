@@ -34,6 +34,10 @@ class DisplayList {
         const val VGRADIENT = 3
         /** data: x, y, size. Filled square centred on (x, y). */
         const val POINT = 4
+        /** data: cx, cy, r. Filled circle. */
+        const val CIRCLE = 5
+        /** data: cx, cy, r, strokeWidth. Circle outline. */
+        const val RING = 6
     }
 
     fun begin(width: Float, height: Float) {
@@ -69,6 +73,16 @@ class DisplayList {
     fun point(x: Float, y: Float, size: Float, argb: Int) {
         val s = op(Op.POINT, argb, 3)
         data[s] = x; data[s + 1] = y; data[s + 2] = size
+    }
+
+    fun circle(cx: Float, cy: Float, r: Float, argb: Int) {
+        val s = op(Op.CIRCLE, argb, 3)
+        data[s] = cx; data[s + 1] = cy; data[s + 2] = r
+    }
+
+    fun ring(cx: Float, cy: Float, r: Float, argb: Int, width: Float) {
+        val s = op(Op.RING, argb, 4)
+        data[s] = cx; data[s + 1] = cy; data[s + 2] = r; data[s + 3] = width
     }
 
     private fun op(code: Int, argb: Int, floats: Int): Int {

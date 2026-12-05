@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import com.uriolus.ironhorizon.core.DisplayList
 import com.uriolus.ironhorizon.core.DisplayList.Op
 
@@ -39,6 +40,8 @@ class DisplayListRenderer {
                         Offset(0f, y0), Size(list.width, y1 - y0),
                     )
                 }
+                Op.CIRCLE -> drawCircle(c, d[s + 2], Offset(d[s], d[s + 1]))
+                Op.RING -> drawCircle(c, d[s + 2], Offset(d[s], d[s + 1]), style = Stroke(d[s + 3]))
                 Op.POINT -> {
                     val h = d[s + 2] * 0.5f
                     drawRect(c, Offset(d[s] - h, d[s + 1] - h), Size(d[s + 2], d[s + 2]))

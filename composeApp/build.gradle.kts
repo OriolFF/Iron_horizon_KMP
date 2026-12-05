@@ -27,6 +27,7 @@ kotlin {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.ui)
+            implementation(libs.androidx.lifecycle.runtimeCompose)
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
@@ -83,4 +84,6 @@ tasks.register<JavaExec>("screenshot") {
         "--size", (project.findProperty("size") ?: "1200x800").toString(),
         "--frames", (project.findProperty("frames") ?: "60").toString(),
     )
+    // extra flags, e.g. -Pflags="--showcase 1 --seed 7"
+    (project.findProperty("flags") as String?)?.split(" ")?.filter { it.isNotBlank() }?.let { args(it) }
 }

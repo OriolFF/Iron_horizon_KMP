@@ -6,11 +6,11 @@
 	<true/>
 	<key>CFBundleDisplayName</key>
 	<string>IRON HORIZON</string>
+	<key>UIRequiresFullScreen</key>
+	<true/>
 	<key>UIStatusBarHidden</key>
 	<true/>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>UIRequiresFullScreen</key>
-	<true/>
 </dict>
 </plist>
