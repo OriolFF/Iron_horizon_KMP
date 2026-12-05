@@ -1247,6 +1247,19 @@ class Game(
             explode(30f, 1.2f, 90f, 1.3f, cEdge)
             pl.shake = 0f
             flash = 0f
+        } else if (config.icon) {
+            newGame(false)
+            state = GS_PAUSE
+            renderMode = 0
+            nobst = 40
+            pl.yaw = 0.5f
+            addObst(OB_PYRAMID, sin(0.95f) * 60, cos(0.95f) * 60, 7f, 11.2f)
+            val e = en[0]
+            e.reset()
+            e.alive = true; e.kind = EK_HAMMER
+            e.x = sin(0.47f) * 15f; e.z = cos(0.47f) * 15f
+            e.yaw = 0.5f + PI_F - 0.75f; e.tyaw = e.yaw - 1.25f; e.state = AS_ENGAGE
+            for (l in lava) { l.life = 0f }
         } else if (config.autoplay) {
             newGame(false)
             state = GS_PLAY
@@ -1308,7 +1321,7 @@ class Game(
                 else sim(dt, buttons)
             }
             GS_PAUSE -> {
-                if (config.showcase >= 0) {
+                if (config.showcase >= 0 || config.icon) {
                     time += dt
                     updateEffects(dt)
                 } else if (pressed and (Btn.START or Btn.A) != 0) state = GS_PLAY
@@ -1326,7 +1339,9 @@ class Game(
         }
 
         renderWorld()
-        if (state == GS_TITLE) {
+        if (config.icon) {
+            // no HUD
+        } else if (state == GS_TITLE) {
             drawTitle()
         } else {
             drawHud()

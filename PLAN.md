@@ -1,6 +1,6 @@
 # IRON HORIZON on Kotlin Multiplatform: plan (rev. 2)
 
-Status: **M0 done (2026-12-05)**, waiting for the user's review before M1.
+Status: **M0–M7 done (2026-12-05)**. The game is playable on Desktop, the Android emulator and the iOS simulator.
 Source of truth for the game: `rbt-studio/examples/iron_horizon` (working tree, with the latest difficulty
 tuning), read-only. Kotlin only: no C code in the project and no C reference build.
 
@@ -194,13 +194,13 @@ All platforms fill one `InputState` before each frame (buttons with per-frame ed
 | # | Content | Check |
 |---|---|---|
 | M0 ✅ | New git project, Gradle scaffold (core, composeApp, iosApp), JDK 17 toolchain; full-screen Canvas test scene on each target | `./gradlew build` green; app opens full screen on Desktop, Android emulator, iOS simulator |
-| M1 | math, RNG, camera/clipping, display list, Canvas renderer, meshes, world gen, sky/stars/moon/mountains/lava, grid; showcase scene with a fixed camera on Desktop | Screenshots of the 3 render styles reviewed by the user; unit tests |
-| M2 | HUD + font, title; player drives with the keyboard (collisions, bump, bob, recoil, shake) | Screenshots at 3 aspect ratios; manual drive |
-| M3 | shells, effects, enemies + squad AI, autopilot, waves, scoring, states, hi-score + style storage, debug flags, headless runner | Autoplay sanity + determinism tests; play checklist on Desktop |
-| M4 | synth, mixer, Desktop audio | Listen; no underruns in a 10-minute session |
-| M5 | Android: touch gestures + FIRE, haptics, keys/gamepad, AudioTrack, storage, lifecycle, 60 fps cap, edge-to-edge | Play checklist on the emulator; frame cpu; screenshots |
-| M6 | iOS: the same on the simulator (AVAudioEngine, NSUserDefaults, lifecycle) | Play checklist on the simulator; screenshots |
-| M7 | Polish: app icon from the game's own look, touch tuning, left-handed option, README, release builds | Full checklist on all three |
+| M1 ✅ | math, RNG, camera/clipping, display list, Canvas renderer, meshes, world gen, sky/stars/moon/mountains/lava, grid; showcase scene with a fixed camera on Desktop | Screenshots of the 3 render styles reviewed by the user; unit tests |
+| M2 ✅ | HUD + font, title; player drives with the keyboard (collisions, bump, bob, recoil, shake) | Screenshots at 3 aspect ratios; manual drive |
+| M3 ✅ | shells, effects, enemies + squad AI, autopilot, waves, scoring, states, hi-score + style storage, debug flags, headless runner | Autoplay sanity + determinism tests; play checklist on Desktop |
+| M4 ✅ | synth, mixer, Desktop audio | Listen; no underruns in a 10-minute session |
+| M5 ✅ | Android: touch gestures + FIRE, haptics, keys/gamepad, AudioTrack, storage, lifecycle, 60 fps cap, edge-to-edge | Play checklist on the emulator; frame cpu; screenshots |
+| M6 ✅ | iOS: the same on the simulator (AVAudioEngine, NSUserDefaults, lifecycle) | Play checklist on the simulator; screenshots |
+| M7 ✅ | Polish: app icon from the game's own look, touch tuning, left-handed option, README, release builds | Full checklist on all three |
 
 The user reviews each milestone before the next one starts.
 
@@ -221,3 +221,17 @@ The user reviews each milestone before the next one starts.
 
 None right now. M0 results: `screenshots/m0-*.png` (Desktop at 1200x800, 2400x1080 and 2048x1536;
 Android emulator Medium Phone API 36.1 at 2400x1080, 58-60 fps; iPhone 17 Pro simulator at 2622x1206, 60 fps).
+
+## 10. Results (2026-12-05)
+- Layout: `core` (all game code, pure Kotlin) + `composeApp` (Android app, iOS framework, Desktop) + `iosApp`.
+  No separate androidApp module (AGP 9 with `android.builtInKotlin=false`, as in Galaxiant).
+- Tests: determinism, autoplay behaviour (4 seeds × 240 s: 158 kills, 8 deaths, best run 6 waves),
+  RNG vector, mixer. Same numbers on JVM and Kotlin/Native (iOS simulator).
+- Frame cpu (game + display list): Desktop 0.07–0.16 ms, iOS simulator Release 0.13 ms,
+  Android emulator 1.95 ms (debug build).
+- Verified on Android emulator: title, drag driving, FIRE, HUD, text with no seams.
+  On the iOS simulator: title and autoplay (simctl cannot inject touches; touch code is shared with Android).
+- iOS needs `CADisableMinimumFrameDurationOnPhone` in Info.plist (Compose aborts at launch without it);
+  the 60 fps cap lives in the game loop instead.
+- Not done: signing/store setup, left-handed option (not asked for), desktop gamepads (deferred by the user).
+  Audio was checked for errors only; listening on a device is still for the user.

@@ -65,6 +65,11 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg)
             packageName = "IronHorizon"
             packageVersion = "1.0.0"
+            description = "IRON HORIZON, a vector tank battle"
+            macOS {
+                bundleID = "com.uriolus.ironhorizon"
+                iconFile.set(rootProject.file("branding/IronHorizon.icns"))
+            }
         }
     }
 }

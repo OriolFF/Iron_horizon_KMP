@@ -30,6 +30,8 @@ data class GameConfig(
     val showcase: Int = -1,
     val seed: Int? = null,
     val dumbAi: Boolean = false,
+    /** Fixed scene for the app icon: a HAMMER in front of the volcano, no HUD. */
+    val icon: Boolean = false,
     /** On-screen touch controls and touch wording. */
     val touchUi: Boolean = false,
 )

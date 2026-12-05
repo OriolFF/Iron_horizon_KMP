@@ -1,6 +1,9 @@
 package com.uriolus.ironhorizon
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.decodeToImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -29,6 +32,7 @@ import java.io.File
  *   --seed N                  fixed random seed
  *   --showcase M              fixed scene with one of each enemy, render style M (0..2)
  *   --dumb-ai                 AI baseline: no squad play, dodging, cover or lead
+ *   --icon                    the app icon scene (no HUD)
  *   --touch                   show the touch controls (to check them on desktop)
  *   --screenshot out.png [--size WxH] [--frames n]
  *                             render n frames (default 60, at 60 fps) offscreen and save the last one
@@ -39,6 +43,7 @@ fun main(args: Array<String>) {
         showcase = args.valueAfter("--showcase")?.toInt() ?: -1,
         seed = args.valueAfter("--seed")?.toInt(),
         dumbAi = "--dumb-ai" in args,
+        icon = "--icon" in args,
     )
     val touch = "--touch" in args
     val shot = args.valueAfter("--screenshot")
@@ -55,6 +60,7 @@ fun main(args: Array<String>) {
             onCloseRequest = { controller.dispose(); exitApplication() },
             title = "IRON HORIZON",
             state = state,
+            icon = remember { Thread.currentThread().contextClassLoader.getResourceAsStream("icon.png")?.use { BitmapPainter(it.readBytes().decodeToImageBitmap()) } },
             onPreviewKeyEvent = { e ->
                 val full = e.key == Key.F11 || (e.key == Key.Enter && e.isAltPressed)
                 if (full && e.type == KeyEventType.KeyDown) {
